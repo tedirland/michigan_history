@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/**
+ * Design tokens per PRD §6. Tailwind v4 reads @theme directly — these values
+ * are exposed as utilities (bg-paper, text-ink, bg-accent, font-serif, etc.)
+ * and as CSS custom properties on :root.
+ *
+ * Theme pin colors live alongside the palette so both the filter UI and the
+ * SVG pin renderer can resolve a color from the same source of truth.
+ */
+@theme {
+  /* Paper + ink. Paper-feeling off-white, charcoal body text. */
+  --color-paper: #f7f4ee;
+  --color-ink: #1f1d1a;
+  --color-ink-muted: #5a544b;
+  --color-rule: #e5dfd2;
+
+  /* Single warm accent, reserved for primary CTAs and active filter states. */
+  --color-accent: #c2541b;
+  --color-accent-hover: #a5461a;
+
+  /* Per-theme pin colors — 12-slot restrained palette, field-guide flavored. */
+  --color-theme-labor: #8b5a2b;
+  --color-theme-immigration: #3d6b6f;
+  --color-theme-civil-rights: #9c3a2e;
+  --color-theme-military: #4a5240;
+  --color-theme-environment: #5e7a3a;
+  --color-theme-religion: #6b4e8a;
+  --color-theme-arts: #b5822a;
+  --color-theme-sports: #2f6aa0;
+  --color-theme-education: #3a5a7a;
+  --color-theme-family: #c26a70;
+  --color-theme-crime: #3a3a40;
+  --color-theme-disaster: #7a2e2e;
+
+  /* Typography. Fraunces for headings, Inter for body + UI labels. */
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reading-width wrapper for story prose. ~65 characters per line on desktop. */
+.prose-column {
+  max-width: 65ch;
+}
